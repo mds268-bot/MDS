@@ -427,7 +427,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 6mm;
+      margin: 4mm 5mm;
     }
 
     @media print {
@@ -435,6 +435,7 @@
         background: #ffffff !important;
         margin: 0 !important;
         padding: 0 !important;
+        line-height: 1.2 !important;
       }
 
       .no-print {
@@ -450,43 +451,61 @@
         border-radius: 0 !important;
       }
 
+      /* 縮小標題與開頭機號區塊間距 */
+      .a4-sheet > div:first-child {
+        margin-bottom: 4px !important;
+        padding-bottom: 3px !important;
+      }
+
+      .a4-sheet h1 {
+        font-size: 15px !important;
+      }
+
+      .basic-info-box {
+        padding: 3px 8px !important;
+        margin-bottom: 5px !important;
+        font-size: 11px !important;
+      }
+
+      /* 主要 16 項維持 4 欄並排，再縮緊行距 */
       #formFields {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
+        gap: 3px;
       }
 
       .field-row {
         margin-bottom: 0;
-        padding: 4px;
+        padding: 2.5px 3px;
         border: 1px solid #64748b;
-        font-size: 9px;
-        line-height: 1.3;
+        font-size: 8px;
+        line-height: 1.22;
         break-inside: avoid;
         page-break-inside: avoid;
       }
 
       .group-label {
-        font-size: 9px;
+        font-size: 8.2px;
         background: #e2e8f0;
-        padding: 2px 3px;
-        margin-bottom: 2px;
+        padding: 1px 3px;
+        margin-bottom: 1.5px;
       }
 
       .opt-list {
-        gap: 1px;
-        padding-left: 2px;
+        gap: 0.5px;
+        padding-left: 1px;
       }
 
       .opt-btn {
-        padding: 1px 2px;
-        font-size: 8px;
-        gap: 3px;
+        padding: 0.5px 2px;
+        font-size: 7.5px;
+        line-height: 1.2;
+        gap: 2px;
       }
 
       .opt-btn .box {
-        font-size: 9px;
-        width: 10px;
+        font-size: 8px;
+        width: 9px;
       }
 
       .opt-btn.selected {
@@ -494,7 +513,25 @@
         border: 1px solid var(--mark-border) !important;
       }
 
-      .remarks-box,
+      /* 備註事項改為 3 欄並排，省下垂直高度 */
+      .remarks-box {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+        padding: 4px 6px !important;
+        margin-top: 4px !important;
+        margin-bottom: 4px !important;
+        border-width: 1.5px !important;
+      }
+
+      .remarks-box > div:first-child,
+      .remarks-box > div:last-child {
+        grid-column: 1 / -1;
+        margin: 0 !important;
+        font-size: 9px !important;
+      }
+
       .code-summary-box,
       .photo-section-wrap,
       .sig-section-wrap {
@@ -504,33 +541,73 @@
       .line-input,
       .other-input {
         background: transparent !important;
+        font-size: 10px !important;
       }
 
+      /* 縮小 15 項代碼區 */
       .code-summary-box {
-        margin-top: 6px;
-        padding: 6px 8px;
-        border: 2px solid #000000 !important;
+        margin-top: 3px !important;
+        padding: 4px 6px !important;
+        border: 1.5px solid #000000 !important;
         background-color: #f8fafc !important;
       }
 
       .code-readout {
-        font-size: 16px;
-        padding: 3px 6px;
+        font-size: 14px !important;
+        padding: 2px 6px !important;
         border: 1px solid #000000 !important;
       }
 
       .code-grid-15 {
         grid-template-columns: repeat(15, minmax(0, 1fr)) !important;
-        gap: 2px !important;
+        gap: 1.5px !important;
+        margin-top: 3px !important;
+      }
+
+      .code-cell-head {
+        font-size: 7.5px !important;
+        padding: 1px 0 !important;
+      }
+
+      .code-cell-val {
+        font-size: 11px !important;
+        padding: 1.5px 0 !important;
+      }
+
+      /* 照片高度由 110px 縮至 82px */
+      .photo-section-wrap {
+        margin-top: 4px !important;
+        padding-top: 4px !important;
       }
 
       .photo-slots-3 {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 6px !important;
+        gap: 5px !important;
+      }
+
+      .photo-slot-header {
+        padding: 2px 5px !important;
+        font-size: 9px !important;
       }
 
       .photo-slot-body {
-        height: 110px !important;
+        height: 82px !important;
+      }
+
+      /* 縮小底部簽名區間距 */
+      .sig-section-wrap {
+        margin-top: 5px !important;
+        padding-top: 5px !important;
+        padding-bottom: 0 !important;
+        font-size: 11px !important;
+      }
+
+      .sig-preview-box {
+        height: 30px !important;
+      }
+
+      .sig-preview-box img {
+        max-height: 28px !important;
       }
     }
   </style>
