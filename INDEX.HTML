@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版)</title>
+  <title>三商電腦金融 ATM 類設備普查單 (115/08/10)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -46,6 +46,19 @@
         border-radius: 0;
         box-shadow: none;
       }
+    }
+
+    .basic-info-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px 24px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border: 1.5px solid #0f172a;
+      border-radius: 6px;
+      background-color: #f8fafc;
+      font-size: 14px;
     }
 
     .field-row {
@@ -154,7 +167,7 @@
       border: 2px solid #000000;
       padding: 10px 12px;
       margin-top: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       background-color: #ffffff;
     }
 
@@ -470,7 +483,7 @@
     <div class="max-w-[900px] mx-auto px-3 py-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="text-sm font-bold tracking-wide text-amber-300">ATM 普查單 (AI再製版)</span>
+          <span class="text-sm font-bold tracking-wide text-amber-300">ATM 普查單 (AI再製版_2)</span>
           <div class="flex items-center gap-2 bg-slate-800 px-2.5 py-1 rounded-full">
             <span class="text-xs text-slate-300">標示底色：</span>
             <button type="button" class="swatch active" style="background:#fef08a" data-bg="#fef08a" data-border="#ca8a04" title="亮黃色 (#fef08a)"></button>
@@ -499,7 +512,7 @@
       </div>
 
       <p class="text-[11px] text-slate-300 mt-1.5">
-        ※ 流程：點選 15 項欄位 → 拍完 3 張必拍照片 → 簽名確認後將自動產生 PDF 並寄送至 mds268@gmail.com。
+        ※ 流程：填入 CRM 機號與原廠序號 → 點選 15 項欄位 → 上傳 3 張照片（相簿選取或拍照）→ 最後簽名確認，自動產生「CRM機號.pdf」並寄送至 mds268@gmail.com。
       </p>
     </div>
   </header>
@@ -511,6 +524,18 @@
         三商電腦金融 <span class="bg-gray-300 px-2 py-0.5 border border-gray-500">ATM</span> 類設備普查單
       </h1>
       <span class="absolute right-0 top-1 text-red-600 font-extrabold text-sm sm:text-base tracking-wider">115/08/10</span>
+    </div>
+
+    <!-- 開頭必填：CRM 機號 & 原廠序號 -->
+    <div class="basic-info-box">
+      <label class="inline-flex items-baseline gap-1 font-bold flex-1 min-w-[210px]">
+        <span><span class="text-red-600">*</span>CRM 機號：</span>
+        <input type="text" id="crmId" class="line-input flex-1 font-normal" placeholder="請輸入 CRM 機號" />
+      </label>
+      <label class="inline-flex items-baseline gap-1 font-bold flex-1 min-w-[210px]">
+        <span><span class="text-red-600">*</span>原廠序號：</span>
+        <input type="text" id="origSerial" class="line-input flex-1 font-normal" placeholder="請輸入原廠序號" />
+      </label>
     </div>
 
     <section id="formFields" class="space-y-1">
@@ -538,19 +563,18 @@
 
       <div class="field-row" data-group="screen" data-mode="single">
         <span class="group-label">螢 幕：</span>
-        <span class="opt-btn" data-val="6.15”TFT"><span class="box">□</span>6.15”TFT</span>
-        <span class="opt-btn" data-val="7.15”TFT+Touch Screen"><span class="box">□</span>7.15”TFT+Touch Screen</span>
+        <span class="opt-btn" data-val="6. 15”TFT"><span class="box">□</span>6. 15”TFT</span>
+        <span class="opt-btn" data-val="7. 15”TFT+Touch Screen"><span class="box">□</span>7. 15”TFT+Touch Screen</span>
         <span class="opt-btn" data-val="8. 15”TFT+Touch Screen+燈箱螢幕"><span class="box">□</span>8. 15”TFT+Touch Screen+燈箱螢幕</span>
-        <span class="opt-btn" data-val="9.19”TFT+Touch Screen"><span class="box">□</span>9.19”TFT+Touch Screen</span>
-        <span class="opt-btn" data-val="A.15”TFT+Touch Screen+第二螢幕"><span class="box">□</span>A.15”TFT+Touch Screen+第二螢幕</span>
-        <span class="opt-btn" data-val="B.19”TFT+Touch Screen+第二螢幕"><span class="box">□</span>B.19”TFT+Touch Screen+第二螢幕</span>
+        <span class="opt-btn" data-val="9. 19”TFT+Touch Screen"><span class="box">□</span>9. 19”TFT+Touch Screen</span>
+        <span class="opt-btn" data-val="A. 15”TFT+Touch Screen+第二螢幕"><span class="box">□</span>A. 15”TFT+Touch Screen+第二螢幕</span>
+        <span class="opt-btn" data-val="B. 19”TFT+Touch Screen+第二螢幕"><span class="box">□</span>B. 19”TFT+Touch Screen+第二螢幕</span>
       </div>
 
       <div class="field-row" data-group="printer" data-mode="single">
         <span class="group-label">列表機：</span>
         <span class="opt-btn" data-val="1.Thermal(R)+Thermal(J)"><span class="box">□</span>1.Thermal(R)+Thermal(J)</span>
         <span class="opt-btn" data-val="2.Thermal(R)+DOT(J)"><span class="box">□</span>2.Thermal(R)+DOT(J)</span>
-        <span class="opt-btn" data-val="3.Dot(R)+Dot(J)"><span class="box">□</span>3.Dot(R)+Dot(J)</span>
         <span class="opt-btn" data-val="4.Thermal(R)"><span class="box">□</span>4.Thermal(R)</span>
       </div>
 
@@ -681,35 +705,28 @@
         <div class="field-row" data-group="rp" data-mode="multi">
           <span class="group-label">R/P</span>
           <span class="opt-btn" data-val="Fujitsu"><span class="box">□</span>Fujitsu</span>
+          <span class="opt-btn" data-val="CUSTOM TG2480H"><span class="box">□</span>CUSTOM TG2480H</span>
           <span class="opt-btn" data-val="NASH 2"><span class="box">□</span>NASH 2</span>
         </div>
 
-        <div class="field-row flex flex-wrap items-baseline gap-1.5 mt-1 mb-0">
+        <div class="field-row" data-group="otherNote" data-mode="multi">
           <span class="group-label">其他</span>
-          <input type="text" id="otherRemarks" class="line-input flex-1 min-w-[200px]" placeholder="供現場註記特殊說明" />
+          <span class="opt-btn" data-val="人臉辨識"><span class="box">□</span>人臉辨識</span>
+          <span class="opt-btn" data-val="視障語音"><span class="box">□</span>視障語音</span>
+          <span class="opt-btn" data-val="自動精算"><span class="box">□</span>自動精算</span>
+          <span class="opt-btn" data-val="入金機"><span class="box">□</span>入金機</span>
+          <span class="opt-btn" data-val="近接感應器"><span class="box">□</span>近接感應器</span>
+          <span class="opt-btn" data-val="特殊幣種"><span class="box">□</span>特殊幣種</span>
+          <span class="opt-btn" data-val="AI 防詐"><span class="box">□</span>AI 防詐</span>
+        </div>
+
+        <div class="field-row flex flex-wrap items-baseline gap-1.5 mt-1 mb-0">
+          <span class="group-label">補充說明</span>
+          <input type="text" id="otherRemarks" class="line-input flex-1 min-w-[200px]" placeholder="供現場註記特殊說明（選填）" />
         </div>
       </div>
 
-      <div class="flex flex-wrap items-baseline justify-between gap-4 pt-4 pb-2 text-[15px] font-bold">
-        <label class="inline-flex items-baseline">
-          <span>單位主管：</span>
-          <input type="text" id="supervisor" class="line-input w-48 sm:w-56 font-normal" />
-        </label>
-        <div class="inline-flex items-end gap-2 flex-wrap">
-          <span>工程師：</span>
-          <input type="text" id="engineer" class="line-input w-28 sm:w-32 font-normal" placeholder="姓名" />
-          <div class="sig-inline-wrap">
-            <div id="sigPreviewBox" class="sig-preview-box" title="點擊開啟簽名板">
-              <img id="sigPreviewImg" alt="工程師簽名" />
-              <span class="sig-placeholder-text no-print text-xs font-normal text-slate-400">（點此簽名）</span>
-            </div>
-            <button type="button" id="btnOpenSig" class="no-print px-2 py-1 rounded text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer transition">
-              簽名
-            </button>
-          </div>
-        </div>
-      </div>
-
+      <!-- 系統輸入結果（15 項代碼） -->
       <div id="codeSummaryBox" class="code-summary-box">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2 flex-wrap">
@@ -736,6 +753,7 @@
         <div id="codeGrid15" class="code-grid-15"></div>
       </div>
 
+      <!-- 必拍照片（共 3 張） -->
       <section class="mt-3 pt-3 border-t-2 border-dashed border-slate-400" style="break-inside: avoid; page-break-inside: avoid;">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2 flex-wrap">
@@ -744,14 +762,14 @@
               已上傳 0 / 3 張
             </span>
           </div>
-          <span class="no-print text-xs text-slate-500">點擊圖框即可呼叫手機相機拍照或選取圖片</span>
+          <span class="no-print text-xs text-slate-500">點擊圖框即可選擇從手機相簿選取或拍照</span>
         </div>
 
         <div class="photo-slots-3">
           <div class="photo-slot" data-slot="win">
             <div class="photo-slot-header">
               <span>1. WIN授權貼紙</span>
-              <span class="slot-status text-[11px]">待拍攝</span>
+              <span class="slot-status text-[11px]">待上傳</span>
             </div>
             <label class="photo-slot-body">
               <img alt="WIN授權貼紙" />
@@ -760,12 +778,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <div class="text-xs font-semibold">點擊拍照 / 上傳</div>
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
               </div>
-              <input type="file" accept="image/*" capture="environment" class="hidden slot-file-input" />
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
             </label>
             <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
-              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">拍照 / 重拍</button>
+              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">相簿 / 拍照</button>
               <button type="button" class="slot-clear-btn text-red-600 hover:text-red-800 font-semibold cursor-pointer hidden">清除</button>
             </div>
           </div>
@@ -773,7 +791,7 @@
           <div class="photo-slot" data-slot="pc">
             <div class="photo-slot-header">
               <span>2. PC種類</span>
-              <span class="slot-status text-[11px]">待拍攝</span>
+              <span class="slot-status text-[11px]">待上傳</span>
             </div>
             <label class="photo-slot-body">
               <img alt="PC種類" />
@@ -782,12 +800,12 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <div class="text-xs font-semibold">點擊拍照 / 上傳</div>
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
               </div>
-              <input type="file" accept="image/*" capture="environment" class="hidden slot-file-input" />
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
             </label>
             <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
-              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">拍照 / 重拍</button>
+              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">相簿 / 拍照</button>
               <button type="button" class="slot-clear-btn text-red-600 hover:text-red-800 font-semibold cursor-pointer hidden">清除</button>
             </div>
           </div>
@@ -795,7 +813,7 @@
           <div class="photo-slot" data-slot="epp">
             <div class="photo-slot-header">
               <span>3. EPP序號</span>
-              <span class="slot-status text-[11px]">待拍攝</span>
+              <span class="slot-status text-[11px]">待上傳</span>
             </div>
             <label class="photo-slot-body">
               <img alt="EPP序號" />
@@ -804,17 +822,38 @@
                   <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
-                <div class="text-xs font-semibold">點擊拍照 / 上傳</div>
+                <div class="text-xs font-semibold">相簿選取 / 拍照</div>
               </div>
-              <input type="file" accept="image/*" capture="environment" class="hidden slot-file-input" />
+              <input type="file" accept="image/*" class="hidden slot-file-input" />
             </label>
             <div class="no-print flex items-center justify-between px-2 py-1 bg-white border-t border-slate-200 text-[11px]">
-              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">拍照 / 重拍</button>
+              <button type="button" class="slot-retake-btn text-blue-600 hover:text-blue-800 font-semibold cursor-pointer">相簿 / 拍照</button>
               <button type="button" class="slot-clear-btn text-red-600 hover:text-red-800 font-semibold cursor-pointer hidden">清除</button>
             </div>
           </div>
         </div>
       </section>
+
+      <!-- 最底部：單位主管與工程師簽名區（預防未簽名即送出） -->
+      <div class="mt-4 pt-4 border-t-2 border-black flex flex-wrap items-baseline justify-between gap-4 pb-2 text-[15px] font-bold" style="break-inside: avoid; page-break-inside: avoid;">
+        <label class="inline-flex items-baseline">
+          <span>單位主管：</span>
+          <input type="text" id="supervisor" class="line-input w-48 sm:w-56 font-normal" />
+        </label>
+        <div class="inline-flex items-end gap-2 flex-wrap">
+          <span>工程師：</span>
+          <input type="text" id="engineer" class="line-input w-28 sm:w-32 font-normal" placeholder="姓名" />
+          <div class="sig-inline-wrap">
+            <div id="sigPreviewBox" class="sig-preview-box" title="點擊開啟簽名板">
+              <img id="sigPreviewImg" alt="工程師簽名" />
+              <span class="sig-placeholder-text no-print text-xs font-normal text-slate-400">（點此簽名）</span>
+            </div>
+            <button type="button" id="btnOpenSig" class="no-print px-2.5 py-1 rounded text-[11px] font-semibold bg-blue-600 hover:bg-blue-700 text-white cursor-pointer transition">
+              簽名
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -822,7 +861,7 @@
   <div id="signatureModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="sigModalTitle">
     <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-5">
       <h3 id="sigModalTitle" class="text-base font-extrabold text-slate-900 mb-1">工程師電子簽名</h3>
-      <p class="text-xs text-slate-500 mb-3">請在下方空白區域用手指或滑鼠簽名；15 項欄位與 3 張照片皆完成後，確認即自動產生 PDF 並寄出。</p>
+      <p class="text-xs text-slate-500 mb-3">請在下方空白區域用手指或滑鼠簽名；機號、15 項欄位與 3 張照片皆完成後，確認即自動產生 PDF 並寄出。</p>
       <div class="sig-canvas-container mb-3">
         <canvas id="signatureCanvas"></canvas>
       </div>
@@ -957,6 +996,8 @@
       const btnToggleFormat = document.getElementById('btnToggleFormat');
       const btnCopyCode = document.getElementById('btnCopyCode');
       const copyBtnText = document.getElementById('copyBtnText');
+      const crmIdInput = document.getElementById('crmId');
+      const origSerialInput = document.getElementById('origSerial');
       let hasAutoPromptedSig = false;
       let engineerSignatureDataUrl = null;
       let isSendingMail = false;
@@ -986,18 +1027,28 @@
       }
 
       function getMissingItems() {
+        const missingBasic = [];
+        if (!(crmIdInput?.value || '').trim()) missingBasic.push('CRM 機號');
+        if (!(origSerialInput?.value || '').trim()) missingBasic.push('原廠序號');
+
         const missingFields = codeFields
           .filter((f) => !getSelectedCode(f.key))
           .map((f) => f.label);
         const missingPhotos = requiredPhotoSlots
           .filter((s) => !slotPhotos[s.key])
           .map((s) => s.label);
-        return { missingFields, missingPhotos };
+        return { missingBasic, missingFields, missingPhotos };
       }
 
       function checkAutoOpenSignature() {
-        const { missingFields, missingPhotos } = getMissingItems();
-        if (missingFields.length === 0 && missingPhotos.length === 0 && !engineerSignatureDataUrl && !hasAutoPromptedSig) {
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (
+          missingBasic.length === 0 &&
+          missingFields.length === 0 &&
+          missingPhotos.length === 0 &&
+          !engineerSignatureDataUrl &&
+          !hasAutoPromptedSig
+        ) {
           hasAutoPromptedSig = true;
           setTimeout(() => openSignatureModal(), 200);
         }
@@ -1044,6 +1095,9 @@
           codeProgressBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300';
         }
       }
+
+      crmIdInput.addEventListener('change', checkAutoOpenSignature);
+      origSerialInput.addEventListener('change', checkAutoOpenSignature);
 
       btnToggleFormat.addEventListener('click', () => {
         currentFormatIdx = (currentFormatIdx + 1) % formatModes.length;
@@ -1130,12 +1184,12 @@
         if (dataUrl) {
           img.src = dataUrl;
           slotEl.classList.add('filled');
-          status.textContent = '已拍攝 ✓';
+          status.textContent = '已上傳 ✓';
           clearBtn.classList.remove('hidden');
         } else {
           img.removeAttribute('src');
           slotEl.classList.remove('filled');
-          status.textContent = '待拍攝';
+          status.textContent = '待上傳';
           clearBtn.classList.add('hidden');
         }
         updatePhotoProgress();
@@ -1262,11 +1316,11 @@
         applySignaturePreview(sigCanvas.toDataURL('image/png'));
         signatureModal.classList.remove('open');
 
-        const { missingFields, missingPhotos } = getMissingItems();
-        if (missingFields.length === 0 && missingPhotos.length === 0) {
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (missingBasic.length === 0 && missingFields.length === 0 && missingPhotos.length === 0) {
           sendCensusEmail();
         } else {
-          showValidationAlert(missingFields, missingPhotos);
+          showValidationAlert(missingBasic, missingFields, missingPhotos);
         }
       });
 
@@ -1293,18 +1347,21 @@
         alertModal.classList.add('open');
       }
 
-      function showValidationAlert(missingFields, missingPhotos) {
+      function showValidationAlert(missingBasic, missingFields, missingPhotos) {
         const parts = [];
+        if (missingBasic.length > 0) {
+          parts.push(`<p><strong>未填寫的基本資料（${missingBasic.length} 項）：</strong><br>${missingBasic.join('、')}</p>`);
+        }
         if (missingFields.length > 0) {
           parts.push(`<p><strong>未填寫的代碼欄位（${missingFields.length} 項）：</strong><br>${missingFields.join('、')}</p>`);
         }
         if (missingPhotos.length > 0) {
-          parts.push(`<p><strong>尚未拍攝的照片（${missingPhotos.length} 張）：</strong><br>${missingPhotos.join('、')}</p>`);
+          parts.push(`<p><strong>尚未上傳的照片（${missingPhotos.length} 張）：</strong><br>${missingPhotos.join('、')}</p>`);
         }
         showModalMessage('尚有未完成項目', parts.join(''), 'error');
       }
 
-      // 3.9 組裝資料並自動產生 PDF 寄送 Gmail
+      // 3.9 組裝資料並自動產生 PDF（以 CRM 機號命名）寄送 Gmail
       function dataUrlToAttachment(dataUrl, name, mimeType) {
         const parts = (dataUrl || '').split(',');
         if (parts.length < 2) return null;
@@ -1313,9 +1370,9 @@
 
       async function sendCensusEmail() {
         if (isSendingMail) return;
-        const { missingFields, missingPhotos } = getMissingItems();
-        if (missingFields.length > 0 || missingPhotos.length > 0) {
-          showValidationAlert(missingFields, missingPhotos);
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (missingBasic.length > 0 || missingFields.length > 0 || missingPhotos.length > 0) {
+          showValidationAlert(missingBasic, missingFields, missingPhotos);
           return;
         }
         if (!engineerSignatureDataUrl) {
@@ -1323,6 +1380,8 @@
           return;
         }
 
+        const crmId = (crmIdInput?.value || '').trim();
+        const origSerial = (origSerialInput?.value || '').trim();
         const engineer = (document.getElementById('engineer')?.value || '').trim() || '未填寫';
         const supervisor = (document.getElementById('supervisor')?.value || '').trim() || '未填寫';
         const otherRemarks = (document.getElementById('otherRemarks')?.value || '').trim() || '無';
@@ -1330,8 +1389,10 @@
         const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
 
         const lines = [
-          '三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版)',
+          '三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版_2)',
           `填報時間：${nowStr}`,
+          `CRM 機號：${crmId}`,
+          `原廠序號：${origSerial}`,
           `單位主管：${supervisor}`,
           `工程師：${engineer}`,
           `系統輸入結果（15 項代碼）：${code15}`,
@@ -1343,7 +1404,8 @@
           '【備註事項】',
           `通訊：${getSelectedDetailText('comm')}`,
           `R/P：${getSelectedDetailText('rp')}`,
-          `其他：${otherRemarks}`
+          `其他：${getSelectedDetailText('otherNote')}`,
+          `補充說明：${otherRemarks}`
         ];
 
         const attachments = [];
@@ -1356,13 +1418,14 @@
 
         const payload = {
           to: DEFAULT_TARGET_EMAIL,
-          subject: `【ATM普查單】${engineer}_${code15}`,
+          crmId,
+          subject: `【ATM普查單】${crmId}_${engineer}_${code15}`,
           body: lines.join('\n'),
           attachments
         };
 
         isSendingMail = true;
-        showModalMessage('正在產生 PDF 並寄送...', `<p>系統正在將普查明細、3 張照片與簽名整合為 PDF，並寄送至 <strong>${DEFAULT_TARGET_EMAIL}</strong>，請稍候...</p>`, 'info');
+        showModalMessage('正在產生 PDF 並寄送...', `<p>系統正在將普查明細、3 張照片與簽名整合為 <strong>${crmId}.pdf</strong>，並寄送至 <strong>${DEFAULT_TARGET_EMAIL}</strong>，請稍候...</p>`, 'info');
 
         try {
           const res = await fetch(GAS_WEB_APP_URL, {
@@ -1374,7 +1437,7 @@
           if (result && result.ok) {
             showModalMessage(
               'PDF 已產生並寄出！',
-              `<p>普查單 PDF（代碼：<strong>${code15}</strong>，含 3 張照片與簽名）已成功寄送至 <strong>${DEFAULT_TARGET_EMAIL}</strong>，並已備份至雲端硬碟。</p>`,
+              `<p>普查單 <strong>${result.fileName || (crmId + '.pdf')}</strong>（代碼：<strong>${code15}</strong>）已成功寄送至 <strong>${DEFAULT_TARGET_EMAIL}</strong>，並已備份至雲端硬碟。</p>`,
               'success'
             );
           } else {
@@ -1413,21 +1476,16 @@
         confirmModal.classList.remove('open');
       });
 
-      // 5. 本機列印 / 另存 PDF
+      // 5. 本機列印 / 另存 PDF（檔名僅使用 CRM 機號）
       document.getElementById('btnExportPdf').addEventListener('click', () => {
-        const { missingFields, missingPhotos } = getMissingItems();
-        if (missingFields.length > 0 || missingPhotos.length > 0) {
-          showValidationAlert(missingFields, missingPhotos);
+        const { missingBasic, missingFields, missingPhotos } = getMissingItems();
+        if (missingBasic.length > 0 || missingFields.length > 0 || missingPhotos.length > 0) {
+          showValidationAlert(missingBasic, missingFields, missingPhotos);
           return;
         }
 
-        const engineer = (document.getElementById('engineer')?.value || '').trim();
-        const parts = [];
-        if (engineer) parts.push(engineer);
-        parts.push('ATM普查單_1150810');
-
-        const safeName = parts.join('_').replace(/[\\/:*?"<>|]/g, '');
-        document.title = safeName || defaultTitle;
+        const crmId = (crmIdInput?.value || '').trim();
+        document.title = crmId.replace(/[\\/:*?"<>|]/g, '_') || defaultTitle;
 
         window.print();
 
