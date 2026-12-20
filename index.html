@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>三商電腦金融 ATM 類設備普查單 (115/08/10)</title>
+  <title>三商電腦金融 ATM 類設備普查單 (115/08/10 - AI再製版_2)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -62,30 +62,45 @@
     }
 
     .field-row {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       font-size: 13.5px;
-      line-height: 1.68;
+      line-height: 1.55;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .field-row:last-child {
+      border-bottom: none;
     }
 
     .group-label {
       font-weight: 700;
-      margin-right: 4px;
-      display: inline-block;
+      margin-bottom: 4px;
+      display: block;
+      color: #0f172a;
     }
 
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding-left: 6px;
+    }
+
+    /* 每個選項皆獨立一行顯示 */
     .opt-btn {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 2px 6px;
-      margin: 1.5px 4px 1.5px 0;
+      gap: 6px;
+      padding: 3px 8px;
+      margin: 0;
       border-radius: 4px;
       border: 1px solid transparent;
       cursor: pointer;
       user-select: none;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.45;
-      vertical-align: middle;
       transition: background-color 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
     }
 
@@ -95,15 +110,16 @@
     }
 
     .opt-btn:active {
-      transform: scale(0.98);
+      transform: scale(0.99);
     }
 
     .opt-btn .box {
       font-size: 14px;
       line-height: 1;
       display: inline-block;
-      width: 14px;
+      width: 15px;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .opt-btn.selected {
@@ -119,6 +135,13 @@
 
     .opt-btn.selected.text-red {
       color: #991b1b !important;
+    }
+
+    .opt-other-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
     }
 
     .line-input {
@@ -143,10 +166,9 @@
       border-bottom: 1px solid #334155;
       background: transparent;
       outline: none;
-      font-size: 12.8px;
-      width: 110px;
-      padding: 0 4px;
-      margin-left: 2px;
+      font-size: 13px;
+      width: 140px;
+      padding: 1px 4px;
       font-family: inherit;
       color: #0f172a;
       transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
@@ -405,7 +427,7 @@
 
     @page {
       size: A4 portrait;
-      margin: 10mm;
+      margin: 6mm;
     }
 
     @media print {
@@ -428,18 +450,55 @@
         border-radius: 0 !important;
       }
 
+      #formFields {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
       .field-row {
-        margin-bottom: 6px;
-        line-height: 1.58;
+        margin-bottom: 0;
+        padding: 4px;
+        border: 1px solid #64748b;
+        font-size: 9px;
+        line-height: 1.3;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .group-label {
+        font-size: 9px;
+        background: #e2e8f0;
+        padding: 2px 3px;
+        margin-bottom: 2px;
+      }
+
+      .opt-list {
+        gap: 1px;
+        padding-left: 2px;
       }
 
       .opt-btn {
-        border-color: transparent !important;
+        padding: 1px 2px;
+        font-size: 8px;
+        gap: 3px;
+      }
+
+      .opt-btn .box {
+        font-size: 9px;
+        width: 10px;
       }
 
       .opt-btn.selected {
         background-color: var(--mark-bg) !important;
         border: 1px solid var(--mark-border) !important;
+      }
+
+      .remarks-box,
+      .code-summary-box,
+      .photo-section-wrap,
+      .sig-section-wrap {
+        grid-column: 1 / -1;
       }
 
       .line-input,
@@ -448,15 +507,15 @@
       }
 
       .code-summary-box {
-        margin-top: 8px;
-        padding: 8px 10px;
+        margin-top: 6px;
+        padding: 6px 8px;
         border: 2px solid #000000 !important;
         background-color: #f8fafc !important;
       }
 
       .code-readout {
-        font-size: 18px;
-        padding: 4px 8px;
+        font-size: 16px;
+        padding: 3px 6px;
         border: 1px solid #000000 !important;
       }
 
@@ -467,11 +526,11 @@
 
       .photo-slots-3 {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 8px !important;
+        gap: 6px !important;
       }
 
       .photo-slot-body {
-        height: 165px !important;
+        height: 110px !important;
       }
     }
   </style>
@@ -538,190 +597,228 @@
       </label>
     </div>
 
-    <section id="formFields" class="space-y-1">
+    <section id="formFields">
       <div class="field-row" data-group="license" data-mode="single">
         <span class="group-label">License 貼紙：</span>
-        <span class="opt-btn" data-val="WIN10 IOT 2016 LTSB"><span class="box">□</span>WIN10 IOT 2016 LTSB</span>
-        <span class="opt-btn" data-val="WIN10 IOT 2019 LTSC"><span class="box">□</span>WIN10 IOT 2019 LTSC</span>
-        <span class="opt-btn" data-val="WIN10 IOT 2021 LTSC"><span class="box">□</span>WIN10 IOT 2021 LTSC</span>
-        <span class="opt-btn" data-val="WIN11 IOT 2024 LTSC"><span class="box">□</span>WIN11 IOT 2024 LTSC</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="WIN10 IOT 2016 LTSB"><span class="box">□</span>WIN10 IOT 2016 LTSB</span>
+          <span class="opt-btn" data-val="WIN10 IOT 2019 LTSC"><span class="box">□</span>WIN10 IOT 2019 LTSC</span>
+          <span class="opt-btn" data-val="WIN10 IOT 2021 LTSC"><span class="box">□</span>WIN10 IOT 2021 LTSC</span>
+          <span class="opt-btn" data-val="WIN11 IOT 2024 LTSC"><span class="box">□</span>WIN11 IOT 2024 LTSC</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="arch" data-mode="single">
-        <span class="group-label underline">架構組合二: CDM/ADM/SATM</span>
-        <span class="opt-btn" data-val="9.BIH(GL/BH1)"><span class="box">□</span>9.BIH(GL/BH1)</span>
-        <span class="opt-btn" data-val="A.BH2/HCM/UR"><span class="box">□</span>A.BH2/HCM/UR</span>
-        <span class="opt-btn" data-val="B. (BH2/UR)+DPH"><span class="box">□</span>B. (BH2/UR)+DPH</span>
+        <span class="group-label underline">1. 架構組合二: CDM/ADM/SATM</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="9. BIH(GL/BH1)"><span class="box">□</span>9. BIH(GL/BH1)</span>
+          <span class="opt-btn" data-val="A. BH2/HCM/UR"><span class="box">□</span>A. BH2/HCM/UR</span>
+          <span class="opt-btn" data-val="B. (BH2/UR)+DPH"><span class="box">□</span>B. (BH2/UR)+DPH</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="openType" data-mode="single">
-        <span class="group-label">開啟型式：</span>
-        <span class="opt-btn" data-val="1.TTW(穿牆型)"><span class="box">□</span>1.TTW(穿牆型)</span>
-        <span class="opt-btn" data-val="2.Lobby Front(大廳前開)"><span class="box">□</span>2.Lobby Front(大廳前開)</span>
-        <span class="opt-btn" data-val="3.Lobby Rear(大廳後開)"><span class="box">□</span>3.Lobby Rear(大廳後開)</span>
+        <span class="group-label">2. 開啟型式：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="1. TTW(穿牆型)"><span class="box">□</span>1. TTW(穿牆型)</span>
+          <span class="opt-btn" data-val="2. Lobby Front(大廳前開)"><span class="box">□</span>2. Lobby Front(大廳前開)</span>
+          <span class="opt-btn" data-val="3. Lobby Rear(大廳後開)"><span class="box">□</span>3. Lobby Rear(大廳後開)</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="screen" data-mode="single">
-        <span class="group-label">螢 幕：</span>
-        <span class="opt-btn" data-val="6. 15”TFT"><span class="box">□</span>6. 15”TFT</span>
-        <span class="opt-btn" data-val="7. 15”TFT+Touch Screen"><span class="box">□</span>7. 15”TFT+Touch Screen</span>
-        <span class="opt-btn" data-val="8. 15”TFT+Touch Screen+燈箱螢幕"><span class="box">□</span>8. 15”TFT+Touch Screen+燈箱螢幕</span>
-        <span class="opt-btn" data-val="9. 19”TFT+Touch Screen"><span class="box">□</span>9. 19”TFT+Touch Screen</span>
-        <span class="opt-btn" data-val="A. 15”TFT+Touch Screen+第二螢幕"><span class="box">□</span>A. 15”TFT+Touch Screen+第二螢幕</span>
-        <span class="opt-btn" data-val="B. 19”TFT+Touch Screen+第二螢幕"><span class="box">□</span>B. 19”TFT+Touch Screen+第二螢幕</span>
+        <span class="group-label">3. 螢幕：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="6. 15”TFT"><span class="box">□</span>6. 15”TFT</span>
+          <span class="opt-btn" data-val="7. 15”TFT+Touch Screen"><span class="box">□</span>7. 15”TFT+Touch Screen</span>
+          <span class="opt-btn" data-val="8. 15”TFT+Touch Screen+燈箱螢幕"><span class="box">□</span>8. 15”TFT+Touch Screen+燈箱螢幕</span>
+          <span class="opt-btn" data-val="9. 19”TFT+Touch Screen"><span class="box">□</span>9. 19”TFT+Touch Screen</span>
+          <span class="opt-btn" data-val="A. 15”TFT+Touch Screen+第二螢幕"><span class="box">□</span>A. 15”TFT+Touch Screen+第二螢幕</span>
+          <span class="opt-btn" data-val="B. 19”TFT+Touch Screen+第二螢幕"><span class="box">□</span>B. 19”TFT+Touch Screen+第二螢幕</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="printer" data-mode="single">
-        <span class="group-label">列表機：</span>
-        <span class="opt-btn" data-val="1.Thermal(R)+Thermal(J)"><span class="box">□</span>1.Thermal(R)+Thermal(J)</span>
-        <span class="opt-btn" data-val="2.Thermal(R)+DOT(J)"><span class="box">□</span>2.Thermal(R)+DOT(J)</span>
-        <span class="opt-btn" data-val="4.Thermal(R)"><span class="box">□</span>4.Thermal(R)</span>
+        <span class="group-label">4. 列表機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="1. Thermal(R)+Thermal(J)"><span class="box">□</span>1. Thermal(R)+Thermal(J)</span>
+          <span class="opt-btn" data-val="2. Thermal(R)+DOT(J)"><span class="box">□</span>2. Thermal(R)+DOT(J)</span>
+          <span class="opt-btn" data-val="4. Thermal(R)"><span class="box">□</span>4. Thermal(R)</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="cardReader" data-mode="single">
-        <span class="group-label">讀卡機：</span>
-        <span class="opt-btn" data-val="8.OMRON V2XU-11JLH-C54(或 H54)"><span class="box">□</span>8.OMRON V2XU-11JLH-C54(或 H54)</span>
-        <span class="opt-btn" data-val="A. V2CU-1JA-H84(SR7500)"><span class="box">□</span>A. V2CU-1JA-H84(SR7500)</span>
-        <span class="opt-btn" data-val="B.SANKYO ICT3Q8-3A2180(Hi-Co)"><span class="box">□</span>B.SANKYO ICT3Q8-3A2180(Hi-Co)</span>
-        <span class="opt-btn" data-val="C. Hitachi TS-EC2G-U23210H(Hi-Co)"><span class="box">□</span>C. Hitachi TS-EC2G-U23210H(Hi-Co)</span>
+        <span class="group-label">5. 讀卡機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="8. OMRON V2XU-11JLH-C54(或 H54)"><span class="box">□</span>8. OMRON V2XU-11JLH-C54(或 H54)</span>
+          <span class="opt-btn" data-val="A. V2CU-1JA-H84(SR7500)"><span class="box">□</span>A. V2CU-1JA-H84(SR7500)</span>
+          <span class="opt-btn" data-val="B. SANKYO ICT3Q8-3A2180(Hi-Co)"><span class="box">□</span>B. SANKYO ICT3Q8-3A2180(Hi-Co)</span>
+          <span class="opt-btn" data-val="C. Hitachi TS-EC2G-U23210H(Hi-Co)"><span class="box">□</span>C. Hitachi TS-EC2G-U23210H(Hi-Co)</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="dvr" data-mode="single">
-        <span class="group-label">錄影機：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="1.VCR"><span class="box">□</span>1.VCR</span>
-        <span class="opt-btn" data-val="2.DVR"><span class="box">□</span>2.DVR</span>
-        <span class="opt-btn text-red" data-val="3.單純鏡頭"><span class="box">□</span>3.單純鏡頭</span>
-        <span class="opt-btn text-red" data-val="4.AI DVR"><span class="box">□</span>4.AI DVR</span>
-        <span class="opt-btn text-red" data-val="5.AI BOX"><span class="box">□</span>5.AI BOX</span>
-        <span class="opt-btn text-red" data-val="6.AIAD(Hitachi 原廠)"><span class="box">□</span>6.AIAD(Hitachi 原廠)</span>
-        <span class="inline-flex items-center">
-          <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
-          <input type="text" class="other-input" placeholder="請註明" disabled />
-        </span>
+        <span class="group-label">6. 錄影機：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. VCR"><span class="box">□</span>1. VCR</span>
+          <span class="opt-btn" data-val="2. DVR"><span class="box">□</span>2. DVR</span>
+          <span class="opt-btn text-red" data-val="3. 單純鏡頭"><span class="box">□</span>3. 單純鏡頭</span>
+          <span class="opt-btn text-red" data-val="4. AI DVR"><span class="box">□</span>4. AI DVR</span>
+          <span class="opt-btn text-red" data-val="5. AI BOX"><span class="box">□</span>5. AI BOX</span>
+          <span class="opt-btn text-red" data-val="6. AIAD(Hitachi 原廠)"><span class="box">□</span>6. AIAD(Hitachi 原廠)</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
       </div>
 
       <div class="field-row" data-group="nfc" data-mode="single">
-        <span class="group-label">NFC：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="1. UNO 8700(台新)"><span class="box">□</span>1. UNO 8700(台新)</span>
-        <span class="opt-btn" data-val="2. QP3000S(國泰)"><span class="box">□</span>2. QP3000S(國泰)</span>
-        <span class="opt-btn" data-val="3. VEGA-3000-A(中信)"><span class="box">□</span>3. VEGA-3000-A(中信)</span>
-        <span class="opt-btn" data-val="4.iUC160B"><span class="box">□</span>4.iUC160B</span>
-        <span class="opt-btn" data-val="5.KIOSK V"><span class="box">□</span>5.KIOSK V</span>
+        <span class="group-label">7. NFC：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. UNO 8700(台新)"><span class="box">□</span>1. UNO 8700(台新)</span>
+          <span class="opt-btn" data-val="2. QP3000S(國泰)"><span class="box">□</span>2. QP3000S(國泰)</span>
+          <span class="opt-btn" data-val="3. VEGA-3000-A(中信)"><span class="box">□</span>3. VEGA-3000-A(中信)</span>
+          <span class="opt-btn" data-val="4. iUC160B"><span class="box">□</span>4. iUC160B</span>
+          <span class="opt-btn" data-val="5. KIOSK V"><span class="box">□</span>5. KIOSK V</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="mb" data-mode="single">
-        <span class="group-label">主機板：</span>
-        <span class="opt-btn" data-val="M.AIMB562-KIOSK(二代單顯)"><span class="box">□</span>M.AIMB562-KIOSK(二代單顯)</span>
-        <span class="opt-btn" data-val="N.Caraway(SR7500-12 年版)"><span class="box">□</span>N.Caraway(SR7500-12 年版)</span>
-        <span class="opt-btn" data-val="O.AIMB501"><span class="box">□</span>O.AIMB501</span>
-        <span class="opt-btn" data-val="P.ANISE(VSATM)"><span class="box">□</span>P.ANISE(VSATM)</span>
-        <span class="opt-btn" data-val="Q.H110I-CM-AA(MINT)"><span class="box">□</span>Q.H110I-CM-AA(MINT)</span>
-        <span class="opt-btn" data-val="R. H310I-CM-AA(MINT 2)"><span class="box">□</span>R. H310I-CM-AA(MINT 2)</span>
-        <span class="opt-btn" data-val="S.ASUS DURGA-Ⅱ"><span class="box">□</span>S.ASUS DURGA-Ⅱ</span>
-        <span class="inline-flex items-center">
-          <span class="opt-btn" data-val="Z.其他" data-other="true"><span class="box">□</span>Z.其他</span>
-          <input type="text" class="other-input" placeholder="請註明" disabled />
-        </span>
+        <span class="group-label">8. 主機板：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="M. AIMB562-KIOSK(二代單顯)"><span class="box">□</span>M. AIMB562-KIOSK(二代單顯)</span>
+          <span class="opt-btn" data-val="N. Caraway(SR7500-12 年版)"><span class="box">□</span>N. Caraway(SR7500-12 年版)</span>
+          <span class="opt-btn" data-val="O. AIMB501"><span class="box">□</span>O. AIMB501</span>
+          <span class="opt-btn" data-val="P. ANISE(VSATM)"><span class="box">□</span>P. ANISE(VSATM)</span>
+          <span class="opt-btn" data-val="Q. H110I-CM-AA(MINT)"><span class="box">□</span>Q. H110I-CM-AA(MINT)</span>
+          <span class="opt-btn" data-val="R. H310I-CM-AA(MINT 2)"><span class="box">□</span>R. H310I-CM-AA(MINT 2)</span>
+          <span class="opt-btn" data-val="S. ASUS DURGA-Ⅱ"><span class="box">□</span>S. ASUS DURGA-Ⅱ</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
       </div>
 
       <div class="field-row" data-group="dph" data-mode="single">
-        <span class="group-label">DPH：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="5.Hitachi BH188AH"><span class="box">□</span>5.Hitachi BH188AH</span>
-        <span class="opt-btn" data-val="6. Hitachi BH188ZH(SR7500)"><span class="box">□</span>6. Hitachi BH188ZH(SR7500)</span>
-        <span class="opt-btn" data-val="7.S4880 NM1-005"><span class="box">□</span>7.S4880 NM1-005</span>
-        <span class="opt-btn" data-val="8.Hitachi S4882(SR9501)"><span class="box">□</span>8.Hitachi S4882(SR9501)</span>
-        <span class="inline-flex items-center">
-          <span class="opt-btn" data-val="Z.其他" data-other="true"><span class="box">□</span>Z.其他</span>
-          <input type="text" class="other-input" placeholder="請註明" disabled />
-        </span>
+        <span class="group-label">9. DPH：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="5. Hitachi BH188AH"><span class="box">□</span>5. Hitachi BH188AH</span>
+          <span class="opt-btn" data-val="6. Hitachi BH188ZH(SR7500)"><span class="box">□</span>6. Hitachi BH188ZH(SR7500)</span>
+          <span class="opt-btn" data-val="7. S4880 NM1-005"><span class="box">□</span>7. S4880 NM1-005</span>
+          <span class="opt-btn" data-val="8. Hitachi S4882(SR9501)"><span class="box">□</span>8. Hitachi S4882(SR9501)</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請註明" disabled />
+          </div>
+        </div>
       </div>
 
       <div class="field-row" data-group="fingerVein" data-mode="single">
-        <span class="group-label">指靜脈：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="1.有"><span class="box">□</span>1.有</span>
+        <span class="group-label">10. 指靜脈：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. 有"><span class="box">□</span>1. 有</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="qrCode" data-mode="single">
-        <span class="group-label">QR CODE：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="1.FX8700(國泰 SR)"><span class="box">□</span>1.FX8700(國泰 SR)</span>
-        <span class="opt-btn" data-val="2.M770"><span class="box">□</span>2.M770</span>
-        <span class="opt-btn" data-val="3.FS5002J(台新 CZ)"><span class="box">□</span>3.FS5002J(台新 CZ)</span>
-        <span class="opt-btn" data-val="4.FS5108K(台新 VS)"><span class="box">□</span>4.FS5108K(台新 VS)</span>
+        <span class="group-label">11. QR CODE：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. FX8700(國泰 SR)"><span class="box">□</span>1. FX8700(國泰 SR)</span>
+          <span class="opt-btn" data-val="2. M770"><span class="box">□</span>2. M770</span>
+          <span class="opt-btn" data-val="3. FS5002J(台新 CZ)"><span class="box">□</span>3. FS5002J(台新 CZ)</span>
+          <span class="opt-btn" data-val="4. FS5108K(台新 VS)"><span class="box">□</span>4. FS5108K(台新 VS)</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="bid" data-mode="single">
-        <span class="group-label">BID：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="5.K-BID3"><span class="box">□</span>5.K-BID3</span>
-        <span class="opt-btn" data-val="6.ZERO-BV"><span class="box">□</span>6.ZERO-BV</span>
-        <span class="opt-btn" data-val="7.ZXR-BV"><span class="box">□</span>7.ZXR-BV</span>
-        <span class="inline-flex items-center">
-          <span class="opt-btn" data-val="Z.其他" data-other="true"><span class="box">□</span>Z.其他</span>
-          <input type="text" class="other-input" placeholder="請填寫" disabled />
-        </span>
+        <span class="group-label">12. BID：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="5. K-BID3"><span class="box">□</span>5. K-BID3</span>
+          <span class="opt-btn" data-val="6. ZERO-BV"><span class="box">□</span>6. ZERO-BV</span>
+          <span class="opt-btn" data-val="7. ZXR-BV"><span class="box">□</span>7. ZXR-BV</span>
+          <div class="opt-other-row">
+            <span class="opt-btn" data-val="Z. 其他" data-other="true"><span class="box">□</span>Z. 其他</span>
+            <input type="text" class="other-input" placeholder="請填寫" disabled />
+          </div>
+        </div>
       </div>
 
       <div class="field-row" data-group="sr7500" data-mode="single">
-        <span class="group-label">SR7500：</span>
-        <span class="opt-btn" data-val="0.非 SR7500 機型"><span class="box">□</span>0.非 SR7500 機型</span>
-        <span class="opt-btn" data-val="6.17 年版"><span class="box">□</span>6.17 年版</span>
-        <span class="opt-btn" data-val="7.21 年版"><span class="box">□</span>7.21 年版</span>
+        <span class="group-label">13. SR7500：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 非 SR7500 機型"><span class="box">□</span>0. 非 SR7500 機型</span>
+          <span class="opt-btn" data-val="6. 17 年版"><span class="box">□</span>6. 17 年版</span>
+          <span class="opt-btn" data-val="7. 21 年版"><span class="box">□</span>7. 21 年版</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="epp" data-mode="single">
-        <span class="group-label">EPP：</span>
-        <span class="opt-btn" data-val="0.無需分類"><span class="box">□</span>0.無需分類</span>
-        <span class="opt-btn" data-val="3. ZT598(USB)"><span class="box">□</span>3. ZT598(USB)</span>
-        <span class="opt-btn" data-val="4.E6070(USB)"><span class="box">□</span>4.E6070(USB)</span>
-        <span class="opt-btn" data-val="5.ZT598(H708-D50)"><span class="box">□</span>5.ZT598(H708-D50)</span>
-        <span class="opt-btn" data-val="6.ZT598(H70N-D60/H708-D60)"><span class="box">□</span>6.ZT598(H70N-D60/H708-D60)</span>
+        <span class="group-label">14. EPP：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無需分類"><span class="box">□</span>0. 無需分類</span>
+          <span class="opt-btn" data-val="3. ZT598(USB)"><span class="box">□</span>3. ZT598(USB)</span>
+          <span class="opt-btn" data-val="4. E6070(USB)"><span class="box">□</span>4. E6070(USB)</span>
+          <span class="opt-btn" data-val="5. ZT598(H708-D50)"><span class="box">□</span>5. ZT598(H708-D50)</span>
+          <span class="opt-btn" data-val="6. ZT598(H70N-D60/H708-D60)"><span class="box">□</span>6. ZT598(H70N-D60/H708-D60)</span>
+        </div>
       </div>
 
       <div class="field-row" data-group="security" data-mode="single">
-        <span class="group-label">安全機制：</span>
-        <span class="opt-btn" data-val="0.無"><span class="box">□</span>0.無</span>
-        <span class="opt-btn" data-val="1.AP Pairing"><span class="box">□</span>1.AP Pairing</span>
-        <span class="opt-btn" data-val="2.WDD"><span class="box">□</span>2.WDD</span>
+        <span class="group-label">15. 安全機制：</span>
+        <div class="opt-list">
+          <span class="opt-btn" data-val="0. 無"><span class="box">□</span>0. 無</span>
+          <span class="opt-btn" data-val="1. AP Pairing"><span class="box">□</span>1. AP Pairing</span>
+          <span class="opt-btn" data-val="2. WDD"><span class="box">□</span>2. WDD</span>
+        </div>
       </div>
 
       <div class="remarks-box">
-        <div class="font-bold text-[14px] mb-1.5">備註事項：</div>
+        <div class="font-bold text-[14px] mb-2">備註事項：</div>
 
         <div class="field-row" data-group="comm" data-mode="multi">
-          <span class="group-label">通訊</span>
-          <span class="opt-btn" data-val="TCP/IP"><span class="box">□</span>TCP/IP</span>
-          <span class="opt-btn" data-val="創泰卡-PCIe"><span class="box">□</span>創泰卡-PCIe</span>
-          <span class="inline-flex items-center">
-            <span class="opt-btn" data-val="其他" data-other="true"><span class="box">□</span>其他</span>
-            <input type="text" class="other-input" placeholder="請註明" disabled />
-          </span>
+          <span class="group-label">通訊：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="TCP/IP"><span class="box">□</span>TCP/IP</span>
+            <span class="opt-btn" data-val="創泰卡-PCIe"><span class="box">□</span>創泰卡-PCIe</span>
+            <div class="opt-other-row">
+              <span class="opt-btn" data-val="其他" data-other="true"><span class="box">□</span>其他</span>
+              <input type="text" class="other-input" placeholder="請註明" disabled />
+            </div>
+          </div>
         </div>
 
         <div class="field-row" data-group="rp" data-mode="multi">
-          <span class="group-label">R/P</span>
-          <span class="opt-btn" data-val="Fujitsu"><span class="box">□</span>Fujitsu</span>
-          <span class="opt-btn" data-val="CUSTOM TG2480H"><span class="box">□</span>CUSTOM TG2480H</span>
-          <span class="opt-btn" data-val="NASH 2"><span class="box">□</span>NASH 2</span>
+          <span class="group-label">R/P：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="Fujitsu"><span class="box">□</span>Fujitsu</span>
+            <span class="opt-btn" data-val="CUSTOM TG2480H"><span class="box">□</span>CUSTOM TG2480H</span>
+            <span class="opt-btn" data-val="NASH 2"><span class="box">□</span>NASH 2</span>
+          </div>
         </div>
 
         <div class="field-row" data-group="otherNote" data-mode="multi">
-          <span class="group-label">其他</span>
-          <span class="opt-btn" data-val="人臉辨識"><span class="box">□</span>人臉辨識</span>
-          <span class="opt-btn" data-val="視障語音"><span class="box">□</span>視障語音</span>
-          <span class="opt-btn" data-val="自動精算"><span class="box">□</span>自動精算</span>
-          <span class="opt-btn" data-val="入金機"><span class="box">□</span>入金機</span>
-          <span class="opt-btn" data-val="近接感應器"><span class="box">□</span>近接感應器</span>
-          <span class="opt-btn" data-val="特殊幣種"><span class="box">□</span>特殊幣種</span>
-          <span class="opt-btn" data-val="AI 防詐"><span class="box">□</span>AI 防詐</span>
+          <span class="group-label">其他：</span>
+          <div class="opt-list">
+            <span class="opt-btn" data-val="人臉辨識"><span class="box">□</span>人臉辨識</span>
+            <span class="opt-btn" data-val="視障語音"><span class="box">□</span>視障語音</span>
+            <span class="opt-btn" data-val="自動精算"><span class="box">□</span>自動精算</span>
+            <span class="opt-btn" data-val="入金機"><span class="box">□</span>入金機</span>
+            <span class="opt-btn" data-val="近接感應器"><span class="box">□</span>近接感應器</span>
+            <span class="opt-btn" data-val="特殊幣種"><span class="box">□</span>特殊幣種</span>
+            <span class="opt-btn" data-val="AI 防詐"><span class="box">□</span>AI 防詐</span>
+          </div>
         </div>
 
-        <div class="field-row flex flex-wrap items-baseline gap-1.5 mt-1 mb-0">
-          <span class="group-label">補充說明</span>
+        <div class="flex flex-wrap items-baseline gap-1.5 mt-2">
+          <span class="font-bold">補充說明：</span>
           <input type="text" id="otherRemarks" class="line-input flex-1 min-w-[200px]" placeholder="供現場註記特殊說明（選填）" />
         </div>
       </div>
@@ -754,7 +851,7 @@
       </div>
 
       <!-- 必拍照片（共 3 張） -->
-      <section class="mt-3 pt-3 border-t-2 border-dashed border-slate-400" style="break-inside: avoid; page-break-inside: avoid;">
+      <section class="photo-section-wrap mt-3 pt-3 border-t-2 border-dashed border-slate-400" style="break-inside: avoid; page-break-inside: avoid;">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-2 flex-wrap">
             <span class="text-sm font-extrabold text-slate-900">必拍照片（共 3 張）</span>
@@ -835,7 +932,7 @@
       </section>
 
       <!-- 最底部：單位主管與工程師簽名區（預防未簽名即送出） -->
-      <div class="mt-4 pt-4 border-t-2 border-black flex flex-wrap items-baseline justify-between gap-4 pb-2 text-[15px] font-bold" style="break-inside: avoid; page-break-inside: avoid;">
+      <div class="sig-section-wrap mt-4 pt-4 border-t-2 border-black flex flex-wrap items-baseline justify-between gap-4 pb-2 text-[15px] font-bold" style="break-inside: avoid; page-break-inside: avoid;">
         <label class="inline-flex items-baseline">
           <span>單位主管：</span>
           <input type="text" id="supervisor" class="line-input w-48 sm:w-56 font-normal" />
